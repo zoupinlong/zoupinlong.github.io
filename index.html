@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>相对温差计算工具</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            background-color: #f5f7fa;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #34495e;
+        }
+        input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            padding: 1rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #ecf0f1;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1.2rem;
+            color: #2c3e50;
+        }
+        .formula {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-family: "Courier New", Courier, monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>相对温差计算工具</h1>
+        <div class="formula">
+            公式：δ<sub>t</sub> = (T<sub>1</sub> - T<sub>2</sub>) / (T<sub>1</sub> - T<sub>0</sub>) × 100%
+        </div>
+        <div class="form-group">
+            <label for="T1">发热点温度 T<sub>1</sub> (°C)</label>
+            <input type="number" id="T1" step="0.1" placeholder="例如：85.2" required>
+        </div>
+        <div class="form-group">
+            <label for="T2">正常对应点温度 T<sub>2</sub> (°C)</label>
+            <input type="number" id="T2" step="0.1" placeholder="例如：62.5" required>
+        </div>
+        <div class="form-group">
+            <label for="T0">环境温度 T<sub>0</sub> (°C)</label>
+            <input type="number" id="T0" step="0.1" placeholder="例如：30.0" required>
+        </div>
+        <button onclick="calculate()">计算相对温差</button>
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function calculate() {
+            // 获取输入值
+            const T1 = parseFloat(document.getElementById('T1').value);
+            const T2 = parseFloat(document.getElementById('T2').value);
+            const T0 = parseFloat(document.getElementById('T0').value);
+
+            // 验证输入
+            if (isNaN(T1) || isNaN(T2) || isNaN(T0)) {
+                document.getElementById('result').innerHTML = "<span style='color: red;'>请输入有效的温度值</span>";
+                return;
+            }
+            if (T1 <= T0) {
+                document.getElementById('result').innerHTML = "<span style='color: red;'>发热点温度必须大于环境温度</span>";
+                return;
+            }
+
+            // 计算相对温差
+            const deltaT = ((T1 - T2) / (T1 - T0)) * 100;
+            const result = deltaT.toFixed(2);
+
+            // 显示结果
+            document.getElementById('result').innerHTML = `
+                相对温差 δ<sub>t</sub> = <strong>${result}%</strong>
+            `;
+        }
+    </script>
+</body>
+</html>
